@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Channels{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+
+<table>
+  <thead>
+    <th scope="col">Name</th>
+    <th scope="col">Retailer</th>
+    <th scope="col">IsOnline</th>
+  </thead>
+  <tbody>
+    {% for channel in channels %}
+    
+      <tr>
+       
+          <td> <a href="/channels/{{ channel.id }}">{{ channel.name }}</a></td>
+          <td>{{ channel.retailer }}</td>
+          <td>{{ channel.online }}</td>
+        
+      </tr>
+    
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

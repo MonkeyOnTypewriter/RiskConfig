@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Home{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h3>Welcome to the Risk-Config Demo!</h3>
+<p>This application allows the user to create new risk setting configurations and assign those configurations to different underwriting channels.
+</p>
+<p>To create a new risk configuration, navigate to the 'configurations' page and click 'create configuration'. This opens a form that allows the user to construct a configuration from pre-loaded values.</p>
+<p>Configurations can be assigned to a channel by navigating to a specific channel in the 'channels' page and clicking 'change configuration'. See 'configuration history' for a full timeline of the configurations activated for a channel.</p>
+<p>Please contact Kelland Harrison with any feedback on this demo.</p>
+
+{% endblock %}

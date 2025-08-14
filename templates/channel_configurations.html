@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Channel: {{ channel.name }}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<table>
+  <thead>
+    <th scope="col">configuration</th>
+    <th scope="col">start date</th>
+  </thead>
+  <tbody>
+    {% for configuration in channel_configurations %}
+      <tr>
+      <td><a href="/configurations/{{ configuration.id }}">{{ configuration.configuration_name }}</a></li>
+      <td>{{ configuration.create_datetime }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

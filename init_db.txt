@@ -1,0 +1,176 @@
+
+DROP TABLE IF EXISTS channel;
+
+CREATE TABLE channel(
+id INTEGER PRIMARY KEY,
+name TEXT NOT NULL,
+retailer TEXT NOT NULL,
+online INTEGER NOT NULL
+);
+
+
+
+DROP TABLE IF EXISTS scorecard;
+
+CREATE TABLE scorecard (
+id INTEGER PRIMARY KEY,
+name TEXT NOT NULL,
+tiers INTEGER NOT NULL
+);
+
+
+
+DROP TABLE IF EXISTS linetype;
+
+CREATE TABLE linetype (
+id INTEGER PRIMARY KEY,
+name TEXT NOT NULL,
+tiers INTEGER,
+tier_1 REAL,
+tier_2 REAL,
+tier_3 REAL,
+tier_4 REAL,
+tier_5 REAL
+);
+
+DROP TABLE IF EXISTS discounttype;
+
+CREATE TABLE discounttype (
+id INTEGER PRIMARY KEY,
+name TEXT NOT NULL,
+tiers INTEGER,
+tier_1 REAL,
+tier_2 REAL,
+tier_3 REAL,
+tier_4 REAL,
+tier_5 REAL
+);
+
+DROP TABLE IF EXISTS interesttype;
+
+CREATE TABLE interesttype (
+id INTEGER PRIMARY KEY,
+name TEXT NOT NULL,
+tiers INTEGER,
+tier_1 REAL,
+tier_2 REAL,
+tier_3 REAL,
+tier_4 REAL,
+tier_5 REAL
+);
+
+DROP TABLE IF EXISTS configuration;
+
+CREATE TABLE configuration (
+id INTEGER PRIMARY KEY,
+name TEXT NOT NULL,
+scorecard_id INTEGER NOT NULL,
+linetype_id INTEGER NOT NULL,
+discounttype_id INTEGER NOT NULL,
+interesttype_id INTEGER NOT NULL,
+FOREIGN KEY(scorecard_id) REFERENCES scorecard(id),
+FOREIGN KEY(linetype_id) REFERENCES linetype(id),
+FOREIGN KEY(discounttype_id) REFERENCES discounttype(id),
+FOREIGN KEY(interesttype_id) REFERENCES interesttype(id)
+);
+
+DROP TABLE IF EXISTS channel_configuration;
+
+CREATE TABLE channel_configuration (
+id INTEGER PRIMARY KEY,
+create_datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+channel_id INTEGER NOT NULL,
+configuration_id INTEGER NOT NULL,
+FOREIGN KEY(channel_id) REFERENCES channel(id),
+FOREIGN KEY(configuration_id) REFERENCES configuration(id)
+);
+
+
+DROP VIEW IF EXISTS line_by_tier;
+
+CREATE VIEW line_by_tier AS
+SELECT id, 1 AS tier, tier_1 as line FROM linetype
+UNION ALL
+SELECT id, 2 AS tier, tier_2 as line FROM linetype
+UNION ALL
+SELECT id, 3 AS tier, tier_3 as line FROM linetype
+UNION ALL
+SELECT id, 4 AS tier, tier_4 as line FROM linetype
+UNION ALL
+SELECT id, 5 AS tier, tier_5 as line FROM linetype
+;
+
+DROP VIEW IF EXISTS discount_by_tier;
+
+CREATE VIEW discount_by_tier AS
+SELECT id, 1 AS tier, tier_1 as discount FROM discounttype
+UNION ALL
+SELECT id, 2 AS tier, tier_2 as discount FROM discounttype
+UNION ALL
+SELECT id, 3 AS tier, tier_3 as discount FROM discounttype
+UNION ALL
+SELECT id, 4 AS tier, tier_4 as discount FROM discounttype
+UNION ALL
+SELECT id, 5 AS tier, tier_5 as discount FROM discounttype
+;
+
+DROP VIEW IF EXISTS interest_by_tier;
+
+CREATE VIEW interest_by_tier AS
+SELECT id, 1 AS tier, tier_1 as interest FROM interesttype
+UNION ALL
+SELECT id, 2 AS tier, tier_2 as interest FROM interesttype
+UNION ALL
+SELECT id, 3 AS tier, tier_3 as interest FROM interesttype
+UNION ALL
+SELECT id, 4 AS tier, tier_4 as interest FROM interesttype
+UNION ALL
+SELECT id, 5 AS tier, tier_5 as interest FROM interesttype
+;
+
+INSERT INTO channel (name, retailer, online)
+VALUES ('ashley ecomm', 'ashley', TRUE),
+        ('ashley homestore', 'ashley', FALSE),
+        ('Kay Jewelers In Store', 'kay', FALSE),
+        ('Kay Jewelers Online', 'kay', True),
+        ('The Home Depot Back of Store', 'the home depot', FALSE),
+        ('The Home Depot Front of Store', 'the home depot', FALSE),
+        ('The Home Depot Self Checkout/Online', 'the home depot', TRUE)
+        ;
+
+
+
+INSERT INTO scorecard (name, tiers)
+VALUES ('P3VarA', 5),
+('P3VarB', 5),
+('P3VarC', 5),
+('SignetOnline', 5),
+('Signet', 5);
+
+
+INSERT INTO linetype (name, tiers, tier_1, tier_2, tier_3, tier_4, tier_5)
+VALUES ('LINE_001', 5, 5000, 4000, 3000, 2000, 1000),
+('LINE_002', 5, 4000,3500,2500,2000,1500),
+('LINE_003', 5, 3000,2000,1000,750,500)
+;
+
+
+
+INSERT INTO discounttype (name, tiers, tier_1, tier_2, tier_3, tier_4, tier_5)
+VALUES ('DISCOUNT_001', 5, .05, .075, .1, .125, .15),
+('DISCOUNT_002', 5, .045, .045, .045, .045, .045),
+('DISCOUNT_002', 5, .02, .05, .1, .15, .20)
+;
+
+INSERT INTO interesttype (name, tiers, tier_1, tier_2, tier_3, tier_4, tier_5)
+VALUES ('INTEREST_001', 5, .2399, .2699, .2999, .3299, .3599),
+('INTEREST_002', 5, .3599, .3599, .3599, .3599, .3599),
+('INTEREST_003', 5, .2799, .2799, .2799, .2799, .2799)
+;
+
+INSERT INTO configuration (name, scorecard_id, linetype_id, discounttype_id, interesttype_id)
+VALUES ('DEFAULT_1', 1, 1, 1, 1),
+('DEFAULT_2', 2, 2, 2, 2);
+
+
+

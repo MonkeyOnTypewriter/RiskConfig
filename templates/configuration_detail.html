@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Configuration: {{configuration.configuration_name }}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div> linetype: {{configuration.linetype_name}} </div>
+  <div> discounttype: {{configuration.discounttype_name}} </div>
+  <div> interesttype: {{configuration.interesttype_name}} </div>
+
+  <table>
+  <thead>
+    <th scope="col">Tier</th>
+    <th scope="col">Line</th>
+    <th scope="col">Interest</th>
+    <th scope="col">Discount</th>
+  </thead>
+  <tbody>
+    {% for tier in configuration_tiers %}
+    <tr>
+      <td class="tier">{{ tier.tier }}</td>
+      <td class="line">{{ tier.line }}</td>
+      <td class="interest">{{ tier.interest }}</td>
+      <td class="discount">{{ tier.discount }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Configurations{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+
+  <h3>Choose a configuration</h3>
+
+<form method="post">
+<p>
+      <label for="id_configuration">configurations:</label>
+      <select name="configuration_id" required id="id_configuration">
+
+      <option value="" selected disabled hidden></option>
+      {% for configuration in configurations %}
+      <option value="{{ configuration.id }}">{{ configuration.name }}</option>
+      {% endfor %}
+      </select>
+</p>
+<button type="submit">Submit</button>
+
+</form>
+
+
+<ul>
+  <li>Scorecard: <span id="scorecard"></span></li>
+</ul>
+<table>
+  <thead>
+    <th scope="col">Tier</th>
+    <th scope="col">Line</th>
+    <th scope="col">Interest</th>
+    <th scope="col">Discount</th>
+  </thead>
+  <tbody>
+    <tr id="tier_1">
+      <td class="tier">1</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_2">
+      <td class="tier">2</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_3">
+      <td class="tier">3</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_4">
+      <td class="tier">4</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_5">
+      <td class="tier">5</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+  </tbody>
+</table>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const configurationElement = document.getElementById('id_configuration');
+        configurationElement.addEventListener('change', async () => {
+            const configuration_id = configurationElement.value;
+            
+            try {
+                const response = await fetch(`/configuration/${configuration_id}/tiers`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+
+
+
+
+
+                if (response.ok) {
+                    const data = await response.json();
+                    data.forEach(config_tier_obj => {
+                      const tier = "tier_"+config_tier_obj.tier;
+                      document.querySelector(`#${tier} .line`).textContent=config_tier_obj.line;
+                      document.querySelector(`#${tier} .interest`).textContent=config_tier_obj.interest;
+                      document.querySelector(`#${tier} .discount`).textContent=config_tier_obj.discount;
+                    });
+
+
+
+
+
+
+
+                } else {
+                    console.error('Error:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+
+            try {
+
+              const response = await fetch(`/configurations/${configuration_id}/scorecard`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+
+
+
+
+
+                if (response.ok) {
+                    const data = await response.json();
+                    data.forEach(scorecard => {
+                      document.getElementById("scorecard").textContent=scorecard.name;
+                    });
+
+
+
+
+
+
+
+                } else {
+                    console.error('Error:', response.statusText);
+                }
+
+            } catch (error) {
+              console.error('Fetch error:', error)
+            }
+        });
+    });
+  </script>
+
+
+
+{% endblock %}

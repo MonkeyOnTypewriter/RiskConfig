@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Create a Configuration{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="post">
+
+    <p>
+      <label for="id_name">Name:</label>
+      <input type="text" name="name" required id="id_name"></input>
+    </p>
+
+    <p>
+      <label for="id_scorecard">scorecard:</label>
+      <select name="scorecard_id" required id="id_scorecard">
+
+        <option value="" selected disabled hidden></option>
+        {% for scorecard in scorecard_response %}
+        <option value="{{ scorecard.id }}">{{ scorecard.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+
+      
+    <p>
+      <label for="id_linetype">linetype:</label>
+      <select name="linetype_id" required id="id_linetype">
+
+        <option value="" selected disabled hidden></option>
+        {% for linetype in linetype_response %}
+        <option value="{{ linetype.id }}">{{ linetype.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+
+    <p>
+      <label for="id_interesttype">InterestType:</label>
+      <select name="interesttype_id" required id="id_interesttype">
+
+        <option value="" selected disabled hidden></option>
+        {% for interesttype in interesttype_response %}
+        <option value="{{ interesttype.id }}">{{ interesttype.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+
+    <p>
+      <label for="id_discounttype">DiscountType:</label>
+      <select name="discounttype_id" required id="id_discounttype">
+
+        <option value="" selected disabled hidden></option>
+        {% for discounttype in discounttype_response %}
+        <option value="{{ discounttype.id }}">{{ discounttype.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+        
+    <button type="submit">Submit</button>
+  </form>
+
+<table>
+  <thead>
+    <th scope="col">Tier</th>
+    <th scope="col">Line</th>
+    <th scope="col">Interest</th>
+    <th scope="col">Discount</th>
+  </thead>
+  <tbody>
+    <tr id="tier_1">
+      <td class="tier">1</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_2">
+      <td class="tier">2</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_3">
+      <td class="tier">3</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_4">
+      <td class="tier">4</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+    <tr id="tier_5">
+      <td class="tier">5</td>
+      <td class="line"></td>
+      <td class="interest"></td>
+      <td class="discount"></td>
+    </tr>
+  </tbody>
+</table>
+ 
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const linetypeElement = document.getElementById('id_linetype');
+        linetypeElement.addEventListener('change', async () => {
+            const linetype_id = linetypeElement.value;
+            
+            try {
+                const response = await fetch(`/linetype/${linetype_id}/tiers`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    data.forEach(line_obj => {
+                      const tier = "tier_"+line_obj.tier;
+                      document.querySelector(`#${tier} .line`).textContent=line_obj.line;
+                    });
+
+                } else {
+                    console.error('Error:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        });
+    });
+
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const interesttypeElement = document.getElementById('id_interesttype');
+        interesttypeElement.addEventListener('change', async () => {
+            const interesttype_id = interesttypeElement.value;
+            
+            try {
+                const response = await fetch(`/interesttype/${interesttype_id}/tiers`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    data.forEach(interest_obj => {
+                      const tier = "tier_"+interest_obj.tier;
+                      document.querySelector(`#${tier} .interest`).textContent=interest_obj.interest;
+                    });
+
+                } else {
+                    console.error('Error:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        });
+    });
+
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const discounttypeElement = document.getElementById('id_discounttype');
+        discounttypeElement.addEventListener('change', async () => {
+            const discounttype_id = discounttypeElement.value;
+            
+            try {
+                const response = await fetch(`/discounttype/${discounttype_id}/tiers`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    data.forEach(discount_obj => {
+                      const tier = "tier_"+discount_obj.tier;
+                      document.querySelector(`#${tier} .discount`).textContent=discount_obj.discount;
+                    });
+
+                } else {
+                    console.error('Error:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        });
+    });
+
+
+    </script>
+
+{% endblock %}

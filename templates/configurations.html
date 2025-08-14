@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Configurations{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  
+  <a href="/configurations/create">Create New Configuration</a>
+
+  <h3>existing configurations</h3>
+  <ul>
+    {% for configuration in configurations %}
+      <li><a href="/configurations/{{ configuration.id }}">{{ configuration.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

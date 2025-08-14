@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Channel: {{ channel.name }}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<a href="/channels/{{ channel.id }}/change_configuration">change configuration</a>
+<a href="/channels/{{ channel.id }}/configurations">configuration history</a>
+{% endblock %}
